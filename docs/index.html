@@ -88,8 +88,17 @@
   .btn.ghost { border-color: rgba(255,255,255,.45); color: #fff; }
   .btn:hover { filter: brightness(1.06); }
   .hero small { color: #c9cff5; }
-  .hero .shot { margin-top: 40px; border-radius: 12px 12px 0 0; box-shadow: 0 -4px 40px rgba(0,0,0,.35);
-                border: 1px solid rgba(255,255,255,.15); border-bottom: 0; }
+  /* screenshots: always keep their real proportions; on small screens they keep a readable size
+     and scroll sideways instead of shrinking into a tiny picture */
+  .shotbox { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .shotbox img { width: 100%; height: auto; max-width: none; object-fit: contain; }
+  .shotbox img.ui { aspect-ratio: 1875 / 1055; }
+  .shotbox img.ui2 { aspect-ratio: 1750 / 1055; }
+  .swipe { display: none; font-size: .85rem; margin: 8px 0 0; }
+  .hero .swipe { color: #c9cff5; }
+  .hero .shotbox { margin-top: 40px; border-radius: 12px 12px 0 0; box-shadow: 0 -4px 40px rgba(0,0,0,.35);
+                   border: 1px solid rgba(255,255,255,.15); border-bottom: 0; }
+  .two .shotbox { border-radius: 10px; border: 1px solid var(--line); box-shadow: var(--shadow); }
 
   section { padding: 64px 0; }
   section + section { border-top: 1px solid var(--line); }
@@ -120,7 +129,7 @@
                       display: grid; place-items: center; font-size: .9rem; }
   .steps b { display: block; }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
-  .two img { border-radius: 10px; border: 1px solid var(--line); box-shadow: var(--shadow); }
+  .two > * { min-width: 0; }
 
   /* tables */
   .table { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
@@ -146,6 +155,8 @@
     nav .links a.opt { display: none; }
     section { padding: 48px 0; }
     .hero { padding-top: 44px; }
+    .shotbox img { width: 760px; }
+    .swipe { display: block; }
   }
 </style>
 </head>
@@ -182,8 +193,9 @@
       <a class="btn ghost" href="https://github.com/cmdman-urlman/Glb-to-Ps2MemoryIcon">View source</a>
     </div>
     <small>Free · Windows, macOS and Linux · no Python needed</small>
-    <img class="shot" src="screenshot.png" width="1875" height="1055"
-         alt="PS2 Icon Studio: the original GLB robot model and the converted PS2 icon side by side, with the texture atlas panel on the right">
+    <p class="swipe">Swipe the screenshot sideways · tap to open it full size</p>
+    <a class="shotbox" href="screenshot.png?v=2"><img class="ui" src="screenshot.png?v=2" width="1875" height="1055"
+         alt="PS2 Icon Studio: the original GLB robot model and the converted PS2 icon side by side, with the texture atlas panel on the right"></a>
   </div>
 </header>
 
@@ -273,8 +285,11 @@
         <li><b>Copy it to the card</b>Copy the folder to <code>mc0:/</code> with uLaunchELF / wLaunchELF,
           import it into a card image with mymc+, or drop it into a PCSX2 folder memory card.</li>
       </ol>
-      <img src="export-tab.png" width="1750" height="1055" loading="lazy"
-           alt="The Export tab with separate animations chosen for the copy and delete icons">
+      <div>
+        <a class="shotbox" href="export-tab.png?v=2"><img class="ui2" src="export-tab.png?v=2" width="1750" height="1055"
+           loading="lazy" alt="The Export tab with separate animations chosen for the copy and delete icons"></a>
+        <p class="swipe" style="color:var(--muted)">Swipe sideways · tap to open full size</p>
+      </div>
     </div>
     <p style="margin-top:28px">The export is a normal save folder:</p>
 <pre><code>MYICON/
