@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PS2 Icon Studio</title>
+<meta name="description" content="Turn glTF / GLB 3D models into animated PlayStation 2 memory card icons (.icn + icon.sys). Free desktop app for Windows, macOS and Linux.">
+<meta property="og:title" content="PS2 Icon Studio">
+<meta property="og:description" content="Turn GLB models into animated PlayStation 2 memory card icons.">
+<meta property="og:image" content="screenshot.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='3' width='22' height='26' rx='3' fill='%233557c9'/%3E%3Crect x='9' y='7' width='14' height='9' rx='1' fill='%23e8ecff'/%3E%3Cpath d='M9 20h14M9 24h9' stroke='%23e8ecff' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f5f6fa;
+    --surface: #ffffff;
+    --surface-2: #eef0f6;
+    --text: #1b1e26;
+    --muted: #5b6273;
+    --line: #dde1ea;
+    --accent: #3557c9;
+    --accent-text: #ffffff;
+    --accent-soft: #e3e9ff;
+    --hero-a: #23306e;
+    --hero-b: #7a2a6e;
+    --ok: #1f7a4d;
+    --bad: #b42d3c;
+    --code-bg: #eef0f6;
+    --shadow: 0 10px 30px rgba(20, 24, 40, .12);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #15171c;
+      --surface: #1d1f24;
+      --surface-2: #24272e;
+      --text: #e1e4eb;
+      --muted: #9aa1b2;
+      --line: #2f333c;
+      --accent: #5b7cf0;
+      --accent-text: #ffffff;
+      --accent-soft: #252d4a;
+      --hero-a: #1c2556;
+      --hero-b: #5c1f54;
+      --ok: #5ccf8f;
+      --bad: #ff7b7b;
+      --code-bg: #24272e;
+      --shadow: 0 10px 30px rgba(0, 0, 0, .45);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #15171c; --surface: #1d1f24; --surface-2: #24272e; --text: #e1e4eb; --muted: #9aa1b2;
+    --line: #2f333c; --accent: #5b7cf0; --accent-text: #fff; --accent-soft: #252d4a; --hero-a: #1c2556;
+    --hero-b: #5c1f54; --ok: #5ccf8f; --bad: #ff7b7b; --code-bg: #24272e; --shadow: 0 10px 30px rgba(0,0,0,.45);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); }
+  img { max-width: 100%; display: block; }
+  code, pre { font-family: ui-monospace, "Cascadia Code", Consolas, Menlo, monospace; font-size: .9em; }
+  code { background: var(--code-bg); padding: .1em .35em; border-radius: 4px; overflow-wrap: anywhere; }
+  html, body { overflow-x: hidden; }
+  pre { background: var(--code-bg); padding: 14px 16px; border-radius: 8px; overflow-x: auto; line-height: 1.5; }
+  pre code { background: none; padding: 0; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+
+  /* nav */
+  nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; gap: 20px; height: 56px; }
+  nav .brand { font-weight: 700; color: var(--text); text-decoration: none; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+  nav .links { display: flex; gap: 18px; margin-left: auto; overflow-x: auto; }
+  nav .links a { color: var(--muted); text-decoration: none; font-size: .95rem; white-space: nowrap; }
+  nav .links a:hover { color: var(--text); }
+
+  /* hero */
+  .hero { background: linear-gradient(135deg, var(--hero-a), var(--hero-b)); color: #fff; padding: 64px 0 0; overflow: hidden; }
+  .hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.15; margin: 0 0 14px; letter-spacing: -.02em; }
+  .hero p.lead { font-size: 1.15rem; max-width: 640px; margin: 0 0 28px; color: #dfe3ff; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 8px;
+         font-weight: 600; text-decoration: none; border: 1px solid transparent; }
+  .btn.primary { background: #fff; color: #1d2a66; }
+  .btn.ghost { border-color: rgba(255,255,255,.45); color: #fff; }
+  .btn:hover { filter: brightness(1.06); }
+  .hero small { color: #c9cff5; }
+  .hero .shot { margin-top: 40px; border-radius: 12px 12px 0 0; box-shadow: 0 -4px 40px rgba(0,0,0,.35);
+                border: 1px solid rgba(255,255,255,.15); border-bottom: 0; }
+
+  section { padding: 64px 0; }
+  section + section { border-top: 1px solid var(--line); }
+  h2 { font-size: 1.8rem; margin: 0 0 8px; letter-spacing: -.01em; }
+  .sub { color: var(--muted); margin: 0 0 32px; max-width: 700px; }
+
+  /* downloads */
+  .dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 16px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+  .card h3 { margin: 0 0 4px; font-size: 1.1rem; }
+  .card p { margin: 0 0 14px; color: var(--muted); font-size: .95rem; }
+  .card .btn { background: var(--accent); color: var(--accent-text); }
+  .note { margin-top: 18px; font-size: .92rem; color: var(--muted); }
+
+  /* features */
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px; }
+  .features .card h3 { display: flex; align-items: center; gap: 10px; }
+  .features svg { width: 22px; height: 22px; flex: none; stroke: var(--accent); fill: none; stroke-width: 2;
+                  stroke-linecap: round; stroke-linejoin: round; }
+  .features .card p { margin: 0; }
+
+  /* steps */
+  .steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+  .steps li { counter-increment: s; position: relative; padding: 16px 18px 16px 60px; background: var(--surface);
+              border: 1px solid var(--line); border-radius: 12px; }
+  .steps li::before { content: counter(s); position: absolute; left: 18px; top: 16px; width: 28px; height: 28px;
+                      border-radius: 50%; background: var(--accent); color: var(--accent-text); font-weight: 700;
+                      display: grid; place-items: center; font-size: .9rem; }
+  .steps b { display: block; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
+  .two img { border-radius: 10px; border: 1px solid var(--line); box-shadow: var(--shadow); }
+
+  /* tables */
+  .table { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th { background: var(--surface-2); font-weight: 600; }
+  tr:last-child td { border-bottom: 0; }
+  td.num { font-variant-numeric: tabular-nums; }
+  .ok { color: var(--ok); font-weight: 600; }
+  .bad { color: var(--bad); font-weight: 600; }
+
+  details { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 0 18px; margin-bottom: 10px; }
+  summary { cursor: pointer; padding: 14px 0; font-weight: 600; }
+  details[open] summary { border-bottom: 1px solid var(--line); margin-bottom: 10px; }
+  details > *:last-child { margin-bottom: 16px; }
+
+  footer { padding: 32px 0 48px; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); }
+  footer a { color: var(--muted); }
+
+  @media (max-width: 760px) {
+    .two { grid-template-columns: 1fr; }
+    nav .links { gap: 14px; }
+    nav .links a.opt { display: none; }
+    section { padding: 48px 0; }
+    .hero { padding-top: 44px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="3" width="22" height="26" rx="3" fill="#3557c9"/><rect x="9" y="7" width="14" height="9" rx="1" fill="#e8ecff"/><path d="M9 20h14M9 24h9" stroke="#e8ecff" stroke-width="2"/></svg>
+      PS2 Icon Studio
+    </a>
+    <div class="links">
+      <a href="#download">Download</a>
+      <a href="#features" class="opt">Features</a>
+      <a href="#guide">Guide</a>
+      <a href="#limits">PS2 limits</a>
+      <a href="#faq" class="opt">Help</a>
+      <a href="https://github.com/cmdman-urlman/Glb-to-Ps2MemoryIcon">GitHub</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <h1>Your 3D model as a<br>PS2 memory card icon</h1>
+    <p class="lead">PS2 Icon Studio turns a <code style="background:rgba(255,255,255,.15);color:#fff">.glb</code> model —
+      textures, skeleton and animations included — into a real PlayStation&nbsp;2 save icon
+      (<code style="background:rgba(255,255,255,.15);color:#fff">.icn</code> + <code style="background:rgba(255,255,255,.15);color:#fff">icon.sys</code>)
+      that spins in the console's memory card browser.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/cmdman-urlman/Glb-to-Ps2MemoryIcon/releases/latest">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+        Download</a>
+      <a class="btn ghost" href="https://github.com/cmdman-urlman/Glb-to-Ps2MemoryIcon">View source</a>
+    </div>
+    <small>Free · Windows, macOS and Linux · no Python needed</small>
+    <img class="shot" src="screenshot.png" width="1875" height="1055"
+         alt="PS2 Icon Studio: the original GLB robot model and the converted PS2 icon side by side, with the texture atlas panel on the right">
+  </div>
+</header>
+
+<main>
+<section id="download">
+  <div class="wrap">
+    <h2>Download</h2>
+    <p class="sub">Standalone builds are made automatically by GitHub Actions for every release.
+      Unpack and run — nothing to install.</p>
+    <div class="dl">
+      <div class="card">
+        <h3>Windows</h3>
+        <p>Windows 10 / 11, 64-bit. Unzip and run <code>PS2IconStudio.exe</code>.</p>
+        <a class="btn" href="https://github.com/cmdman-urlman/Glb-to-Ps2MemoryIcon/releases/latest">Get the .zip</a>
+      </div>
+      <div class="card">
+        <h3>macOS</h3>
+        <p>Apple Silicon (M1 or newer). Unzip, then right-click the app → <b>Open</b> the first time.</p>
+        <a class="btn" href="https://github.com/cmdman-urlman/Glb-to-Ps2MemoryIcon/releases/latest">Get the .zip</a>
+      </div>
+      <div class="card">
+        <h3>Linux</h3>
+        <p>x64, glibc 2.35+ (Ubuntu 22.04 or newer). Extract and run <code>PS2IconStudio/PS2IconStudio</code>.</p>
+        <a class="btn" href="https://github.com/cmdman-urlman/Glb-to-Ps2MemoryIcon/releases/latest">Get the .tar.gz</a>
+      </div>
+    </div>
+    <p class="note">The builds are not code-signed, so Windows SmartScreen may ask for confirmation
+      (<i>More info → Run anyway</i>) and macOS needs the right-click → Open step once.
+      Prefer Python? See <a href="#source">running from source</a>.</p>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <h2>What it does</h2>
+    <p class="sub">Everything between “I have a 3D model” and “it's on my memory card”.</p>
+    <div class="features">
+      <div class="card">
+        <h3><svg viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg>Any glTF model</h3>
+        <p>Meshes, materials, embedded textures, vertex colours, skinned skeletons, morph targets and every
+          animation clip. Big models are simplified automatically.</p>
+      </div>
+      <div class="card">
+        <h3><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 12h16M12 4v16"/></svg>Textures done right</h3>
+        <p>All materials packed into the PS2's single 128×128 16-bit texture, with dithering and optional RLE
+          compression. Export the atlas, paint on it, load it back.</p>
+      </div>
+      <div class="card">
+        <h3><svg viewBox="0 0 24 24"><path d="M5 3v18l15-9z"/></svg>Real animation</h3>
+        <p>Any clip is baked into PS2 morph shapes that blend smoothly. Choose the number of shapes, loop or
+          ping-pong, speed and duration — or make a static icon.</p>
+      </div>
+      <div class="card">
+        <h3><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h6M7 13h10"/></svg>icon.sys editor</h3>
+        <p>Japanese-capable two-line title, background gradient, transparency, three lights and ambient colour,
+          with a browser preview that shows how it will look.</p>
+      </div>
+      <div class="card">
+        <h3><svg viewBox="0 0 24 24"><path d="M8 4H5a1 1 0 0 0-1 1v3M16 4h3a1 1 0 0 1 1 1v3M8 20H5a1 1 0 0 1-1-1v-3M16 20h3a1 1 0 0 0 1-1v-3"/><circle cx="12" cy="12" r="3"/></svg>Copy &amp; delete icons</h3>
+        <p>Give the copy and delete icons their own animation from the same model — the PS2 plays them while
+          a save is being copied or deleted.</p>
+      </div>
+      <div class="card">
+        <h3><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg>Safe for real hardware</h3>
+        <p>Triangle limits tuned on a real PS2, so exports don't end up as “Corrupted Data”. Every file is read
+          back and checked before it is written.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="guide">
+  <div class="wrap">
+    <h2>From model to memory card</h2>
+    <p class="sub">Most models need only steps 1, 4 and 5.</p>
+    <div class="two">
+      <ol class="steps">
+        <li><b>Open your model</b>Drag a <code>.glb</code> onto the window or use <i>Open model…</i>.
+          Try <i>Open sample</i> to see what's possible.</li>
+        <li><b>Adjust size and pose</b>The left panel sets size, placement and rotation
+          (<i>Tilt −90°</i> fixes Z-up exports). The viewport shows the PS2 result live.</li>
+        <li><b>Pick the animation</b>In the <i>Animation</i> tab choose a clip and the number of shapes —
+          fewer shapes leave room for more detail.</li>
+        <li><b>Name your save</b>In <i>icon.sys</i>, type the title shown in the browser and choose colours.</li>
+        <li><b>Export</b>In <i>Export</i>, optionally choose different animations for the copy and delete icons,
+          then click <i>Export save folder</i>.</li>
+        <li><b>Copy it to the card</b>Copy the folder to <code>mc0:/</code> with uLaunchELF / wLaunchELF,
+          import it into a card image with mymc+, or drop it into a PCSX2 folder memory card.</li>
+      </ol>
+      <img src="export-tab.png" width="1750" height="1055" loading="lazy"
+           alt="The Export tab with separate animations chosen for the copy and delete icons">
+    </div>
+    <p style="margin-top:28px">The export is a normal save folder:</p>
+<pre><code>MYICON/
+  icon.sys      964-byte save description (title, colours, lights)
+  icon.icn      the 3D icon
+  copy.icn      only if the copy icon uses another animation
+  delete.icn    only if the delete icon uses another animation</code></pre>
+  </div>
+</section>
+
+<section id="limits">
+  <div class="wrap">
+    <h2>PS2 limits — tested on hardware</h2>
+    <p class="sub">The PS2 browser shows <b>“Corrupted Data”</b> when an icon is too heavy. Each animation
+      shape stores every vertex again, so animated icons need fewer triangles. These results come from a
+      real fat PS2 (saves copied with uLaunchELF):</p>
+    <div class="table">
+      <table>
+        <thead><tr><th>Test icon</th><th>Triangles</th><th>Shapes</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>Static cube</td><td class="num">36</td><td class="num">1</td><td class="ok">Works</td></tr>
+          <tr><td>Animated box</td><td class="num">12</td><td class="num">4</td><td class="ok">Works</td></tr>
+          <tr><td>Animated sphere</td><td class="num">220</td><td class="num">6</td><td class="ok">Works</td></tr>
+          <tr><td>Animated sphere</td><td class="num">364</td><td class="num">6</td><td class="ok">Works</td></tr>
+          <tr><td>Animated sphere</td><td class="num">760</td><td class="num">6</td><td class="bad">Corrupted Data</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:24px">With <i>PS2 memory limit</i> switched on (the default), the app keeps every
+      export inside the largest size that worked:</p>
+    <div class="table" style="max-width:420px">
+      <table>
+        <thead><tr><th>Shapes</th><th>Max triangles</th></tr></thead>
+        <tbody>
+          <tr><td class="num">1–2</td><td class="num">600</td></tr>
+          <tr><td class="num">4</td><td class="num">485</td></tr>
+          <tr><td class="num">6 (default)</td><td class="num">364</td></tr>
+          <tr><td class="num">8</td><td class="num">291</td></tr>
+          <tr><td class="num">16</td><td class="num">161</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Only the 6-shape figure was measured directly; the others are calculated from it.
+      Have results from your console? <a href="https://github.com/cmdman-urlman/Glb-to-Ps2MemoryIcon/issues">Open an issue</a>.</p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>Help</h2>
+    <p class="sub">&nbsp;</p>
+    <details>
+      <summary>The PS2 browser says “Corrupted Data”</summary>
+      <p>Usually the icon is too heavy: keep <i>PS2 memory limit</i> on in the Model tab, or use fewer
+        animation shapes. Also make sure <code>icon.sys</code> and the <code>.icn</code> file(s) are both inside
+        the save folder. To rule out the copy step, export the built-in <i>Robot</i> sample as a static icon
+        first — if that also fails, the problem is not your model.</p>
+    </details>
+    <details>
+      <summary>Import fails with an extension or compression message</summary>
+      <p>Draco or meshopt compressed meshes can't be read. Re-export the model from Blender (or your tool)
+        with mesh compression turned off. Other glTF extensions only show a warning.</p>
+    </details>
+    <details>
+      <summary>The model is lying down or facing the wrong way</summary>
+      <p>Some tools export Z-up. Use <i>Tilt −90°</i> and <i>Turn</i> in the Import settings on the left.</p>
+    </details>
+    <details>
+      <summary>The model looks too simple on the PS2</summary>
+      <p>The triangle budget is shared by all animation shapes. Lower the shape count in the Animation tab
+        (4 shapes allow 485 triangles), or export a static icon (600 triangles).</p>
+    </details>
+    <details>
+      <summary>Linux: the app does not start</summary>
+      <p>Install Qt's runtime libraries, for example on Ubuntu/Debian:
+        <code>sudo apt install libxcb-cursor0 libxkbcommon-x11-0 libegl1</code>. An OpenGL 3.3 capable graphics
+        driver is required.</p>
+    </details>
+  </div>
+</section>
+
+<section id="source">
+  <div class="wrap">
+    <h2>Run from source &amp; command line</h2>
+    <p class="sub">Requires Python 3.10 or newer.</p>
+<pre><code>git clone https://github.com/cmdman-urlman/Glb-to-Ps2MemoryIcon.git
+cd Glb-to-Ps2MemoryIcon
+python -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt      # Windows: .venv\Scripts\python
+.venv/bin/python -m ps2_icon_studio                       # start the app
+
+# convert without the GUI
+python -m ps2_icon_studio.cli convert model.glb -o output --title "MY GAME" --shapes 4
+python -m ps2_icon_studio.cli convert model.glb -o output --clip Idle --copy Run --delete Die
+python -m ps2_icon_studio.cli info output/MODEL/icon.icn</code></pre>
+    <p>The file format notes, test suite and project structure are in the
+      <a href="https://github.com/cmdman-urlman/Glb-to-Ps2MemoryIcon#readme">README</a>.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    PS2 Icon Studio is a fan-made tool and is not affiliated with or endorsed by Sony Interactive Entertainment.
+    “PlayStation” and “PS2” are trademarks of Sony Interactive Entertainment Inc. ·
+    <a href="https://github.com/cmdman-urlman/Glb-to-Ps2MemoryIcon">Source on GitHub</a>
+  </div>
+</footer>
+</body>
+</html>
