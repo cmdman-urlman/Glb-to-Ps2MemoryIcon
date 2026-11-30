@@ -6,13 +6,13 @@ import zipfile
 import numpy as np
 import pytest
 
-from ps2_icon_studio.core.converter import ConversionSettings, convert
-from ps2_icon_studio.core.export_manager import IconVariant, export_folder, export_zip
-from ps2_icon_studio.core.glb_importer import GlbImportError, load_glb
-from ps2_icon_studio.core.iconsys_writer import IconSys
-from ps2_icon_studio.core.ps2_icn_reader import parse_icn, read_icn
-from ps2_icon_studio.core.scene_evaluator import SceneEvaluator
-from ps2_icon_studio.sample_models import SAMPLES
+from glb_to_ps2memoryicon.core.converter import ConversionSettings, convert
+from glb_to_ps2memoryicon.core.export_manager import IconVariant, export_folder, export_zip
+from glb_to_ps2memoryicon.core.glb_importer import GlbImportError, load_glb
+from glb_to_ps2memoryicon.core.iconsys_writer import IconSys
+from glb_to_ps2memoryicon.core.ps2_icn_reader import parse_icn, read_icn
+from glb_to_ps2memoryicon.core.scene_evaluator import SceneEvaluator
+from glb_to_ps2memoryicon.sample_models import SAMPLES
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -133,12 +133,12 @@ def test_bad_files(tmp_path):
 
 def test_cli(tmp_path, sample_dir):
     env = dict(os.environ, PYTHONIOENCODING="utf-8")
-    out = subprocess.run([sys.executable, "-m", "ps2_icon_studio.cli", "convert", str(sample_dir / "robot.glb"),
+    out = subprocess.run([sys.executable, "-m", "glb_to_ps2memoryicon.cli", "convert", str(sample_dir / "robot.glb"),
                           "-o", str(tmp_path), "--title", "ROBOT", "--folder", "ROBO"], cwd=ROOT,
                          capture_output=True, text=True, env=env)
     assert out.returncode == 0, out.stdout + out.stderr
     assert os.path.exists(tmp_path / "ROBO" / "icon.sys")
-    info = subprocess.run([sys.executable, "-m", "ps2_icon_studio.cli", "info", str(tmp_path / "ROBO" / "icon.icn")],
+    info = subprocess.run([sys.executable, "-m", "glb_to_ps2memoryicon.cli", "info", str(tmp_path / "ROBO" / "icon.icn")],
                           cwd=ROOT, capture_output=True, text=True, env=env)
     assert "shapes" in info.stdout
 
@@ -159,7 +159,7 @@ def test_external_glb_collection():
 
 def _ext_glb(tmp_path, required, material_ext):
     from PIL import Image as PILImage
-    from ps2_icon_studio.sample_models import GlbBuilder, _box
+    from glb_to_ps2memoryicon.sample_models import GlbBuilder, _box
     b = GlbBuilder()
     tex = b.image(PILImage.new("RGBA", (8, 8), (0, 200, 0, 255)))
     b.j["materials"].append({"name": "SG", "extensions": {k: (dict(v, diffuseTexture={"index": tex})

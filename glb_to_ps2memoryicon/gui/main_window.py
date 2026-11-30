@@ -1,4 +1,4 @@
-"""PS2 Icon Studio main window."""
+"""Glb to Ps2MemoryIcon main window."""
 from __future__ import annotations
 
 import os
@@ -56,7 +56,7 @@ class MainWindow(QMainWindow):
         self.setWindowTitle(APP_NAME)
         self.resize(1500, 920)
         self.setAcceptDrops(True)
-        self.qsettings = QSettings("PS2IconStudio", "PS2IconStudio")
+        self.qsettings = QSettings("Glb-to-Ps2MemoryIcon", "Glb-to-Ps2MemoryIcon")
         self.model: ImportedModel | None = None
         self.evaluator: SceneEvaluator | None = None
         self.result: ConversionResult | None = None
@@ -262,7 +262,9 @@ class MainWindow(QMainWindow):
             self.load_model(path)
 
     def open_sample(self, key):
-        path = os.path.join(tempfile.gettempdir(), f"ps2iconstudio_{key}.glb")
+        folder = os.path.join(tempfile.gettempdir(), "Glb-to-Ps2MemoryIcon samples")
+        os.makedirs(folder, exist_ok=True)
+        path = os.path.join(folder, f"{key}.glb")
         write_sample(key, path)
         self.load_model(path, display_name=key)
 

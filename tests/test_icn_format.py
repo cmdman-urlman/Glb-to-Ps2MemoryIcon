@@ -5,8 +5,8 @@ import struct
 import numpy as np
 import pytest
 
-from ps2_icon_studio.core.ps2_icn_reader import evaluate_shape_weights, parse_icn
-from ps2_icon_studio.core.ps2_icn_writer import (
+from glb_to_ps2memoryicon.core.ps2_icn_reader import evaluate_shape_weights, parse_icn
+from glb_to_ps2memoryicon.core.ps2_icn_writer import (
     AnimFrame, IcnAnimation, IcnFile, IcnValidationError, build_icn_bytes, rle_decode, rle_encode,
     vertex_dtype)
 

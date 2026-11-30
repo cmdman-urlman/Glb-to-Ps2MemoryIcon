@@ -1,11 +1,11 @@
-"""Build a standalone PS2 Icon Studio package for the current OS with PyInstaller.
+"""Build a standalone Glb to Ps2MemoryIcon package for the current OS with PyInstaller.
 
     python -m pip install -r requirements.txt pyinstaller
-    python packaging/build.py            # -> dist/PS2IconStudio-<version>-<os>-<arch>.zip / .tar.gz
+    python packaging/build.py            # -> dist/Glb-to-Ps2MemoryIcon-<version>-<os>-<arch>.zip / .tar.gz
 
-Windows: folder with PS2IconStudio.exe (zip)
-macOS:   PS2IconStudio.app bundle (zip, made with ditto so the bundle stays valid)
-Linux:   folder with the PS2IconStudio executable (tar.gz, keeps the executable bit)
+Windows: folder with Glb-to-Ps2MemoryIcon.exe (zip)
+macOS:   Glb-to-Ps2MemoryIcon.app bundle (zip, made with ditto so the bundle stays valid)
+Linux:   folder with the Glb-to-Ps2MemoryIcon executable (tar.gz, keeps the executable bit)
 """
 from __future__ import annotations
 
@@ -17,12 +17,12 @@ import sys
 import tarfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-NAME = "PS2IconStudio"
+NAME = "Glb-to-Ps2MemoryIcon"
 
 
 def version() -> str:
     ns: dict = {}
-    with open(os.path.join(ROOT, "ps2_icon_studio", "__init__.py"), encoding="utf-8") as fh:
+    with open(os.path.join(ROOT, "glb_to_ps2memoryicon", "__init__.py"), encoding="utf-8") as fh:
         exec(fh.read(), ns)
     return ns["__version__"]
 
@@ -44,7 +44,8 @@ def run_pyinstaller() -> None:
         "--paths", ROOT,
         "--distpath", os.path.join(ROOT, "dist"), "--workpath", os.path.join(ROOT, "build"),
         "--specpath", os.path.join(ROOT, "build"),
-        "--collect-submodules", "ps2_icon_studio",
+        "--collect-submodules", "glb_to_ps2memoryicon",
+        "--collect-data", "glb_to_ps2memoryicon",          # gui/resources/app_icon.png (window icon)
         # PyOpenGL picks its platform and array back-ends at run time
         "--collect-submodules", "OpenGL.platform",
         "--collect-submodules", "OpenGL.arrays",
@@ -57,7 +58,10 @@ def run_pyinstaller() -> None:
         "--exclude-module", "tkinter", "--exclude-module", "pytest",
     ]
     if sys.platform == "darwin":
-        args += ["--osx-bundle-identifier", "io.github.ps2iconstudio"]
+        args += ["--osx-bundle-identifier", "io.github.glb-to-ps2memoryicon",
+                 "--icon", os.path.join(ROOT, "packaging", "icon.icns")]
+    elif sys.platform == "win32":
+        args += ["--icon", os.path.join(ROOT, "packaging", "icon.ico")]
     subprocess.run(args, check=True, cwd=ROOT)
 
 

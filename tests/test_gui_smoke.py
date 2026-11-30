@@ -13,10 +13,10 @@ def test_main_window_converts_sample(tmp_path):
     from PySide6.QtGui import QSurfaceFormat
     from PySide6.QtWidgets import QApplication
 
-    from ps2_icon_studio.gui.preview_renderer import default_surface_format
+    from glb_to_ps2memoryicon.gui.preview_renderer import default_surface_format
     QSurfaceFormat.setDefaultFormat(default_surface_format())
     app = QApplication.instance() or QApplication([])
-    from ps2_icon_studio.gui.main_window import MainWindow
+    from glb_to_ps2memoryicon.gui.main_window import MainWindow
     w = MainWindow()
     w.show()
     w.open_sample("waving_worm")

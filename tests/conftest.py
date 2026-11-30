@@ -7,9 +7,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from ps2_icon_studio.core.glb_importer import load_glb  # noqa: E402
-from ps2_icon_studio.core.scene_evaluator import SceneEvaluator  # noqa: E402
-from ps2_icon_studio.sample_models import SAMPLES, write_sample  # noqa: E402
+from glb_to_ps2memoryicon.core.glb_importer import load_glb  # noqa: E402
+from glb_to_ps2memoryicon.core.scene_evaluator import SceneEvaluator  # noqa: E402
+from glb_to_ps2memoryicon.sample_models import SAMPLES, write_sample  # noqa: E402
 
 
 @pytest.fixture(scope="session")

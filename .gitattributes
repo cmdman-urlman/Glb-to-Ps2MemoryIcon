@@ -4,3 +4,5 @@
 *.icn binary
 *.sys binary
 
+*.ico binary
+*.icns binary

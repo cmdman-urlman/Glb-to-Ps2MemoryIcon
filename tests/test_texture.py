@@ -1,8 +1,8 @@
 import numpy as np
 from PIL import Image
 
-from ps2_icon_studio.core.glb_importer import ImportedModel, MaterialData
-from ps2_icon_studio.core.texture_converter import (TextureSettings, a1b5g5r5_to_rgba, build_atlas,
+from glb_to_ps2memoryicon.core.glb_importer import ImportedModel, MaterialData
+from glb_to_ps2memoryicon.core.texture_converter import (TextureSettings, a1b5g5r5_to_rgba, build_atlas,
                                                     rgba_to_a1b5g5r5)
 
 

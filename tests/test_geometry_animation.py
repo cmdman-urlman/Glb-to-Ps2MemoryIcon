@@ -1,11 +1,11 @@
 import numpy as np
 import pytest
 
-from ps2_icon_studio.core.animation_converter import (AnimationSettings, build_icn_animation,
+from glb_to_ps2memoryicon.core.animation_converter import (AnimationSettings, build_icn_animation,
                                                       sample_times, shape_sequence)
-from ps2_icon_studio.core.geometry_converter import (GeometrySettings, cluster_decimate, convert_geometry,
+from glb_to_ps2memoryicon.core.geometry_converter import (GeometrySettings, cluster_decimate, convert_geometry,
                                                      gltf_to_ps2)
-from ps2_icon_studio.core.ps2_icn_reader import evaluate_shape_weights
+from glb_to_ps2memoryicon.core.ps2_icn_reader import evaluate_shape_weights
 
 
 def _quad_frames():
@@ -130,7 +130,7 @@ def _grid_frames(n_shapes, cells=40):
 
 
 def test_ps2_memory_limit_scales_with_shape_count():
-    from ps2_icon_studio.core.ps2_icn_writer import HARDWARE_SAFE_VERTICES, hardware_safe_vertices
+    from glb_to_ps2memoryicon.core.ps2_icn_writer import HARDWARE_SAFE_VERTICES, hardware_safe_vertices
     assert hardware_safe_vertices(1) == HARDWARE_SAFE_VERTICES
     assert hardware_safe_vertices(6) == 1092          # largest 6-shape icon confirmed on hardware
     assert hardware_safe_vertices(6) < 2280      # 2,280 vertices x 6 shapes failed on hardware
@@ -141,7 +141,7 @@ def test_ps2_memory_limit_scales_with_shape_count():
 
 @pytest.mark.parametrize("shapes", [1, 6, 16])
 def test_animated_geometry_is_capped_by_ps2_limit(shapes):
-    from ps2_icon_studio.core.ps2_icn_writer import hardware_safe_vertices
+    from glb_to_ps2memoryicon.core.ps2_icn_writer import hardware_safe_vertices
     frames, nrm, uv, col = _grid_frames(shapes)          # 3,200 source triangles
     g = convert_geometry(frames, nrm, uv, col, GeometrySettings(max_triangles=400))
     assert g.shapes.shape[1] <= min(1200, hardware_safe_vertices(shapes))

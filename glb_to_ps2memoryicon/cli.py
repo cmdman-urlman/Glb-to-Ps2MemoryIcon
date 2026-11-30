@@ -1,12 +1,12 @@
 """Command line interface.
 
 Examples:
-    python -m ps2_icon_studio.cli convert model.glb -o out --title "MY GAME" --title2 "SAVE DATA"
-    python -m ps2_icon_studio.cli convert model.glb -o out --static --zip
-    python -m ps2_icon_studio.cli convert model.glb -o out --clip Idle --copy Run --delete Die
-    python -m ps2_icon_studio.cli info out/MYICON/icon.icn
-    python -m ps2_icon_studio.cli info out/MYICON/icon.sys
-    python -m ps2_icon_studio.cli sample robot robot.glb
+    python -m glb_to_ps2memoryicon.cli convert model.glb -o out --title "MY GAME" --title2 "SAVE DATA"
+    python -m glb_to_ps2memoryicon.cli convert model.glb -o out --static --zip
+    python -m glb_to_ps2memoryicon.cli convert model.glb -o out --clip Idle --copy Run --delete Die
+    python -m glb_to_ps2memoryicon.cli info out/MYICON/icon.icn
+    python -m glb_to_ps2memoryicon.cli info out/MYICON/icon.sys
+    python -m glb_to_ps2memoryicon.cli sample robot robot.glb
 """
 from __future__ import annotations
 
@@ -104,7 +104,7 @@ def cmd_info(a) -> int:
 
 
 def main(argv=None) -> int:
-    p = argparse.ArgumentParser(prog="ps2_icon_studio.cli", description="GLB to PS2 memory card icon converter")
+    p = argparse.ArgumentParser(prog="glb_to_ps2memoryicon.cli", description="GLB to PS2 memory card icon converter")
     sub = p.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("convert", help="convert a .glb into a PS2 save-icon folder")
     c.add_argument("model")

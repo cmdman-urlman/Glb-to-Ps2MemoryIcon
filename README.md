@@ -1,4 +1,6 @@
-# PS2 Icon Studio
+<img src="docs/icon-256.png" width="96" height="96" alt="Glb to Ps2MemoryIcon icon">
+
+# Glb to Ps2MemoryIcon
 
 [![Build](https://github.com/cmdman-urlman/Glb-to-Ps2MemoryIcon/actions/workflows/build.yml/badge.svg)](https://github.com/cmdman-urlman/Glb-to-Ps2MemoryIcon/actions/workflows/build.yml)
 · **Website:** <https://cmdman-urlman.github.io/Glb-to-Ps2MemoryIcon/>
@@ -27,7 +29,7 @@ a binary `.icn` icon (geometry, morph-shape animation, 128×128 texture) plus a
 
 **Ready-made builds:** download the archive for your system from the
 [latest release](https://github.com/cmdman-urlman/Glb-to-Ps2MemoryIcon/releases/latest), unpack it and run
-`PS2IconStudio` (on macOS right-click the app → *Open* the first time; the builds are not code-signed).
+`Glb-to-Ps2MemoryIcon` (on macOS right-click the app → *Open* the first time; the builds are not code-signed).
 
 **From source:** requires Python 3.10+ (developed and tested with 3.12 on Windows 11).
 
@@ -53,20 +55,20 @@ For development and tests, install `requirements-dev.txt` instead (adds `pytest`
 
 ```bat
 run.bat                                   :: Windows launcher
-.venv\Scripts\python -m ps2_icon_studio   :: same thing
-.venv\Scripts\python -m ps2_icon_studio model.glb
+.venv\Scripts\python -m glb_to_ps2memoryicon   :: same thing
+.venv\Scripts\python -m glb_to_ps2memoryicon model.glb
 ```
 
 ### Command line
 
 ```sh
-python -m ps2_icon_studio.cli convert model.glb -o output --title "MY GAME" --title2 "SAVE DATA"
-python -m ps2_icon_studio.cli convert model.glb -o output --clip Walk --shapes 8 --zip
-python -m ps2_icon_studio.cli convert model.glb -o output --static
-python -m ps2_icon_studio.cli convert model.glb -o output --clip Idle --copy Run --delete Die
-python -m ps2_icon_studio.cli info output/MODEL/icon.icn     # dump structure of an icon
-python -m ps2_icon_studio.cli info output/MODEL/icon.sys
-python -m ps2_icon_studio.cli sample robot robot.glb          # write a built-in test model
+python -m glb_to_ps2memoryicon.cli convert model.glb -o output --title "MY GAME" --title2 "SAVE DATA"
+python -m glb_to_ps2memoryicon.cli convert model.glb -o output --clip Walk --shapes 8 --zip
+python -m glb_to_ps2memoryicon.cli convert model.glb -o output --static
+python -m glb_to_ps2memoryicon.cli convert model.glb -o output --clip Idle --copy Run --delete Die
+python -m glb_to_ps2memoryicon.cli info output/MODEL/icon.icn     # dump structure of an icon
+python -m glb_to_ps2memoryicon.cli info output/MODEL/icon.sys
+python -m glb_to_ps2memoryicon.cli sample robot robot.glb          # write a built-in test model
 ```
 
 ## Using the app
@@ -190,7 +192,7 @@ found in existing tools and makes them visible or configurable:
 ## Project structure
 
 ```
-ps2_icon_studio/
+glb_to_ps2memoryicon/
   core/                       # format + conversion code, no GUI dependencies
     glb_importer.py           # glTF/GLB parsing (pygltflib + numpy)
     scene_evaluator.py        # hierarchy, skinning, morphs, animation sampling
@@ -237,7 +239,7 @@ Build locally for your own OS:
 
 ```sh
 python -m pip install -r requirements.txt pyinstaller
-python packaging/build.py        # -> dist/PS2IconStudio-<version>-<os>-<arch>.zip / .tar.gz
+python packaging/build.py        # -> dist/Glb-to-Ps2MemoryIcon-<version>-<os>-<arch>.zip / .tar.gz
 ```
 
 The website in `docs/` is served by GitHub Pages (*Settings → Pages → Deploy from a branch →

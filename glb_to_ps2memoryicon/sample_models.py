@@ -24,7 +24,7 @@ FLOAT, UINT16, UINT32, UBYTE = 5126, 5123, 5125, 5121
 class GlbBuilder:
     def __init__(self):
         self.bin = bytearray()
-        self.j = {"asset": {"version": "2.0", "generator": "PS2 Icon Studio sample builder"},
+        self.j = {"asset": {"version": "2.0", "generator": "Glb to Ps2MemoryIcon sample builder"},
                   "buffers": [], "bufferViews": [], "accessors": [], "meshes": [], "nodes": [],
                   "scenes": [{"nodes": []}], "scene": 0, "materials": [], "textures": [],
                   "images": [], "samplers": [], "animations": [], "skins": []}

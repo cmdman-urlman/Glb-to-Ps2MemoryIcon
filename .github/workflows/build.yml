@@ -31,7 +31,7 @@ jobs:
       - name: Install system libraries for Qt
         run: sudo apt-get update && sudo apt-get install -y libegl1 libgl1 libxkbcommon0 libdbus-1-3
       - run: python -m pip install -r requirements-dev.txt
-      - run: python -m pyflakes ps2_icon_studio tests packaging
+      - run: python -m pyflakes glb_to_ps2memoryicon tests packaging
       - name: pytest
         run: python -m pytest -q
         env:
@@ -73,7 +73,7 @@ jobs:
           QT_QPA_PLATFORM: offscreen
       - uses: actions/upload-artifact@v4
         with:
-          name: PS2IconStudio-${{ runner.os }}-${{ runner.arch }}
+          name: Glb-to-Ps2MemoryIcon-${{ runner.os }}-${{ runner.arch }}
           path: ${{ steps.build.outputs.archive }}
           if-no-files-found: error
 
@@ -94,10 +94,10 @@ jobs:
           files: packages/*
           generate_release_notes: true
           body: |
-            Standalone builds of PS2 Icon Studio — no Python needed.
+            Standalone builds of Glb to Ps2MemoryIcon — no Python needed.
 
             | System | File |
             |---|---|
-            | Windows 10/11 (64-bit) | `PS2IconStudio-*-windows-x64.zip` — unzip, run `PS2IconStudio.exe` |
-            | macOS 11+ (Apple Silicon) | `PS2IconStudio-*-macos-arm64.zip` — unzip, right-click the app → Open (unsigned) |
-            | Linux x64 | `PS2IconStudio-*-linux-x64.tar.gz` — extract, run `PS2IconStudio/PS2IconStudio` |
+            | Windows 10/11 (64-bit) | `Glb-to-Ps2MemoryIcon-*-windows-x64.zip` — unzip, run `Glb-to-Ps2MemoryIcon.exe` |
+            | macOS 11+ (Apple Silicon) | `Glb-to-Ps2MemoryIcon-*-macos-arm64.zip` — unzip, right-click the app → Open (unsigned) |
+            | Linux x64 | `Glb-to-Ps2MemoryIcon-*-linux-x64.tar.gz` — extract, run `Glb-to-Ps2MemoryIcon/Glb-to-Ps2MemoryIcon` |

@@ -2,7 +2,7 @@ import struct
 
 import pytest
 
-from ps2_icon_studio.core.iconsys_writer import (
+from glb_to_ps2memoryicon.core.iconsys_writer import (
     IconSys, IconSysError, color8_to_ps2, encode_title, from_fullwidth, to_fullwidth, validate_filename)
 
 

@@ -5,11 +5,11 @@ import sys
 import numpy as np
 import pytest
 
-from ps2_icon_studio.core.converter import ConversionSettings, convert
-from ps2_icon_studio.core.export_manager import export_folder
-from ps2_icon_studio.core.iconsys_writer import IconSys
-from ps2_icon_studio.core.ps2_icn_reader import read_icn
-from ps2_icon_studio.core.variants import build_icon_variants, variant_kinds, variant_settings
+from glb_to_ps2memoryicon.core.converter import ConversionSettings, convert
+from glb_to_ps2memoryicon.core.export_manager import export_folder
+from glb_to_ps2memoryicon.core.iconsys_writer import IconSys
+from glb_to_ps2memoryicon.core.ps2_icn_reader import read_icn
+from glb_to_ps2memoryicon.core.variants import build_icon_variants, variant_kinds, variant_settings
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -82,7 +82,7 @@ def test_time_range_of_normal_clip_is_not_reused(loaded):
 
 def test_cli_copy_delete(tmp_path, sample_dir):
     env = dict(os.environ, PYTHONIOENCODING="utf-8")
-    out = subprocess.run([sys.executable, "-m", "ps2_icon_studio.cli", "convert", str(sample_dir / "waving_worm.glb"),
+    out = subprocess.run([sys.executable, "-m", "glb_to_ps2memoryicon.cli", "convert", str(sample_dir / "waving_worm.glb"),
                           "-o", str(tmp_path), "--folder", "WORM", "--clip", "Wave", "--copy", "Nod",
                           "--delete", "static"], cwd=ROOT, capture_output=True, text=True, env=env)
     assert out.returncode == 0, out.stdout + out.stderr

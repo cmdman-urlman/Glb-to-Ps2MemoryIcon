@@ -1,9 +1,10 @@
 """Application entry point."""
 from __future__ import annotations
 
+import os
 import sys
 
-from PySide6.QtGui import QColor, QPalette, QSurfaceFormat
+from PySide6.QtGui import QColor, QIcon, QPalette, QSurfaceFormat
 from PySide6.QtWidgets import QApplication
 
 from .. import APP_NAME
@@ -35,8 +36,19 @@ def _dark_palette() -> QPalette:
 def main(argv=None) -> int:
     argv = sys.argv if argv is None else argv
     QSurfaceFormat.setDefaultFormat(default_surface_format())
+    if sys.platform == "win32":
+        # own taskbar group, so Windows shows this app's icon instead of Python's
+        try:
+            import ctypes
+            ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("GlbToPs2MemoryIcon.App")
+        except Exception:  # noqa: BLE001 - cosmetic only
+            pass
     app = QApplication(argv)
     app.setApplicationName(APP_NAME)
+    app.setApplicationDisplayName(APP_NAME)
+    icon_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "resources", "app_icon.png")
+    if os.path.exists(icon_path):
+        app.setWindowIcon(QIcon(icon_path))
     app.setStyle("Fusion")
     app.setPalette(_dark_palette())
     app.setStyleSheet(DARK_QSS)

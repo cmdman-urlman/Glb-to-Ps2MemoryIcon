@@ -1,5 +1,5 @@
 @echo off
-rem PS2 Icon Studio launcher - creates the virtual environment on first run.
+rem Glb to Ps2MemoryIcon launcher - creates the virtual environment on first run.
 cd /d "%~dp0"
 if not exist ".venv\Scripts\python.exe" (
     echo Creating virtual environment...
@@ -7,4 +7,4 @@ if not exist ".venv\Scripts\python.exe" (
     ".venv\Scripts\python.exe" -m pip install --upgrade pip
     ".venv\Scripts\python.exe" -m pip install -r requirements.txt
 )
-".venv\Scripts\python.exe" -m ps2_icon_studio %*
+".venv\Scripts\python.exe" -m glb_to_ps2memoryicon %*

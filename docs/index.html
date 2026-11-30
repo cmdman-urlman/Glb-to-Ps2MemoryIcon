@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PS2 Icon Studio</title>
+<title>Glb to Ps2MemoryIcon</title>
 <meta name="description" content="Turn glTF / GLB 3D models into animated PlayStation 2 memory card icons (.icn + icon.sys). Free desktop app for Windows, macOS and Linux.">
-<meta property="og:title" content="PS2 Icon Studio">
+<meta property="og:title" content="Glb to Ps2MemoryIcon">
 <meta property="og:description" content="Turn GLB models into animated PlayStation 2 memory card icons.">
 <meta property="og:image" content="screenshot.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='3' width='22' height='26' rx='3' fill='%233557c9'/%3E%3Crect x='9' y='7' width='14' height='9' rx='1' fill='%23e8ecff'/%3E%3Cpath d='M9 20h14M9 24h9' stroke='%23e8ecff' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="icon-256.png">
 <style>
   :root {
     --bg: #f5f6fa;
@@ -93,7 +94,7 @@
   .shotbox { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .shotbox img { width: 100%; height: auto; max-width: none; object-fit: contain; }
   .shotbox img.ui { aspect-ratio: 1875 / 1055; }
-  .shotbox img.ui2 { aspect-ratio: 1750 / 1055; }
+  .shotbox img.ui2 { aspect-ratio: 1875 / 1055; }
   .swipe { display: none; font-size: .85rem; margin: 8px 0 0; }
   .hero .swipe { color: #c9cff5; }
   .hero .shotbox { margin-top: 40px; border-radius: 12px 12px 0 0; box-shadow: 0 -4px 40px rgba(0,0,0,.35);
@@ -165,8 +166,8 @@
 <nav>
   <div class="wrap">
     <a class="brand" href="#top">
-      <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="3" width="22" height="26" rx="3" fill="#3557c9"/><rect x="9" y="7" width="14" height="9" rx="1" fill="#e8ecff"/><path d="M9 20h14M9 24h9" stroke="#e8ecff" stroke-width="2"/></svg>
-      PS2 Icon Studio
+      <img src="icon-256.png" width="28" height="28" alt="">
+      Glb to Ps2MemoryIcon
     </a>
     <div class="links">
       <a href="#download">Download</a>
@@ -181,8 +182,9 @@
 
 <header class="hero" id="top">
   <div class="wrap">
+    <img src="icon-256.png" width="96" height="96" alt="Glb to Ps2MemoryIcon logo" style="margin-bottom:18px">
     <h1>Your 3D model as a<br>PS2 memory card icon</h1>
-    <p class="lead">PS2 Icon Studio turns a <code style="background:rgba(255,255,255,.15);color:#fff">.glb</code> model —
+    <p class="lead">Glb to Ps2MemoryIcon turns a <code style="background:rgba(255,255,255,.15);color:#fff">.glb</code> model —
       textures, skeleton and animations included — into a real PlayStation&nbsp;2 save icon
       (<code style="background:rgba(255,255,255,.15);color:#fff">.icn</code> + <code style="background:rgba(255,255,255,.15);color:#fff">icon.sys</code>)
       that spins in the console's memory card browser.</p>
@@ -194,8 +196,8 @@
     </div>
     <small>Free · Windows, macOS and Linux · no Python needed</small>
     <p class="swipe">Swipe the screenshot sideways · tap to open it full size</p>
-    <a class="shotbox" href="screenshot.png?v=2"><img class="ui" src="screenshot.png?v=2" width="1875" height="1055"
-         alt="PS2 Icon Studio: the original GLB robot model and the converted PS2 icon side by side, with the texture atlas panel on the right"></a>
+    <a class="shotbox" href="screenshot.png?v=3"><img class="ui" src="screenshot.png?v=3" width="1875" height="1055"
+         alt="Glb to Ps2MemoryIcon: the original GLB robot model and the converted PS2 icon side by side, with the texture atlas panel on the right"></a>
   </div>
 </header>
 
@@ -208,7 +210,7 @@
     <div class="dl">
       <div class="card">
         <h3>Windows</h3>
-        <p>Windows 10 / 11, 64-bit. Unzip and run <code>PS2IconStudio.exe</code>.</p>
+        <p>Windows 10 / 11, 64-bit. Unzip and run <code>Glb-to-Ps2MemoryIcon.exe</code>.</p>
         <a class="btn" href="https://github.com/cmdman-urlman/Glb-to-Ps2MemoryIcon/releases/latest">Get the .zip</a>
       </div>
       <div class="card">
@@ -218,7 +220,7 @@
       </div>
       <div class="card">
         <h3>Linux</h3>
-        <p>x64, glibc 2.35+ (Ubuntu 22.04 or newer). Extract and run <code>PS2IconStudio/PS2IconStudio</code>.</p>
+        <p>x64, glibc 2.35+ (Ubuntu 22.04 or newer). Extract and run <code>Glb-to-Ps2MemoryIcon/Glb-to-Ps2MemoryIcon</code>.</p>
         <a class="btn" href="https://github.com/cmdman-urlman/Glb-to-Ps2MemoryIcon/releases/latest">Get the .tar.gz</a>
       </div>
     </div>
@@ -286,7 +288,7 @@
           import it into a card image with mymc+, or drop it into a PCSX2 folder memory card.</li>
       </ol>
       <div>
-        <a class="shotbox" href="export-tab.png?v=2"><img class="ui2" src="export-tab.png?v=2" width="1750" height="1055"
+        <a class="shotbox" href="export-tab.png?v=3"><img class="ui2" src="export-tab.png?v=3" width="1875" height="1055"
            loading="lazy" alt="The Export tab with separate animations chosen for the copy and delete icons"></a>
         <p class="swipe" style="color:var(--muted)">Swipe sideways · tap to open full size</p>
       </div>
@@ -379,12 +381,12 @@
 cd Glb-to-Ps2MemoryIcon
 python -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt      # Windows: .venv\Scripts\python
-.venv/bin/python -m ps2_icon_studio                       # start the app
+.venv/bin/python -m glb_to_ps2memoryicon                       # start the app
 
 # convert without the GUI
-python -m ps2_icon_studio.cli convert model.glb -o output --title "MY GAME" --shapes 4
-python -m ps2_icon_studio.cli convert model.glb -o output --clip Idle --copy Run --delete Die
-python -m ps2_icon_studio.cli info output/MODEL/icon.icn</code></pre>
+python -m glb_to_ps2memoryicon.cli convert model.glb -o output --title "MY GAME" --shapes 4
+python -m glb_to_ps2memoryicon.cli convert model.glb -o output --clip Idle --copy Run --delete Die
+python -m glb_to_ps2memoryicon.cli info output/MODEL/icon.icn</code></pre>
     <p>The file format notes, test suite and project structure are in the
       <a href="https://github.com/cmdman-urlman/Glb-to-Ps2MemoryIcon#readme">README</a>.</p>
   </div>
@@ -393,7 +395,7 @@ python -m ps2_icon_studio.cli info output/MODEL/icon.icn</code></pre>
 
 <footer>
   <div class="wrap">
-    PS2 Icon Studio is a fan-made tool and is not affiliated with or endorsed by Sony Interactive Entertainment.
+    Glb to Ps2MemoryIcon is a fan-made tool and is not affiliated with or endorsed by Sony Interactive Entertainment.
     “PlayStation” and “PS2” are trademarks of Sony Interactive Entertainment Inc. ·
     <a href="https://github.com/cmdman-urlman/Glb-to-Ps2MemoryIcon">Source on GitHub</a>
   </div>
